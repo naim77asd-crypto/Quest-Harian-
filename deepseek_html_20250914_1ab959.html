@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Library</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+  --primary: #0070ba;
+  --secondary: #ff9900;
+  --dark: #1a365d;
+  --light: #f8f9fa;
+  --gray: #718096;
+  --success: #38a169;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f5f7f9;
+  color: #333;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+header {
+  background: linear-gradient(135deg, var(--primary), var(--dark));
+  color: white;
+  padding: 20px 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo i {
+  font-size: 28px;
+}
+
+.subscription-status {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 8px 15px;
+  border-radius: 20px;
+  font-size: 14px;
+}
+
+.subscription-status.paid {
+  background: var(--success);
+}
+
+main {
+  padding: 30px 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 25px;
+}
+
+@media (min-width: 992px) {
+  .grid {
+    grid-template-columns: 3fr 2fr;
+  }
+}
+
+.section {
+  background: white;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.section h2 {
+  color: var(--dark);
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--light);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section h2 i {
+  color: var(--primary);
+}
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.book-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.book-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.book-thumbnail {
+  height: 160px;
+  background: #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gray);
+}
+
+.book-thumbnail i {
+  font-size: 40px;
+}
+
+.book-details {
+  padding: 15px;
+}
+
+.book-title {
+  font-weight: 600;
+  font-size: 18px;
+  margin-bottom: 5px;
+  color: var(--dark);
+}
+
+.book-author {
+  color: var(--gray);
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.book-preview {
+  font-size: 14px;
+  margin-bottom: 15px;
+  color: #4a5568;
+}
+
+.book-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.book-price {
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.buyBtn {
+  background: var(--secondary);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 8px 15px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.3s ease;
+}
+
+.buyBtn:hover {
+  background: #e57c00;
+}
+
+.buyBtn.paid {
+  background: var(--success);
+}
+
+.buyBtn.paid:hover {
+  background: #2d8649;
+}
+
+#chat {
+  height: 300px;
+  overflow-y: auto;
+  border: 1px solid #e2e8f0;
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+  background: var(--light);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.message {
+  max-width: 80%;
+  padding: 12px;
+  border-radius: 18px;
+  line-height: 1.4;
+}
+
+.user-message {
+  align-self: flex-end;
+  background: var(--primary);
+  color: white;
+  border-bottom-right-radius: 5px;
+}
+
+.ai-message {
+  align-self: flex-start;
+  background: white;
+  color: #333;
+  border: 1px solid #e2e8f0;
+  border-bottom-left-radius: 5px;
+}
+
+.input-group {
+  display: flex;
+  gap: 10px;
+}
+
+#userInput {
+  flex: 1;
+  padding: 12px 15px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  font-size: 16px;
+}
+
+#sendBtn {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  background: var(--primary);
+  color: white;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.3s ease;
+}
+
+#sendBtn:hover {
+  background: #005a9e;
+}
+
+#paypalContainer {
+  margin-top: 30px;
+  padding: 20px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.payment-header {
+  text-align: center;
+  margin-bottom: 15px;
+  color: var(--dark);
+}
+
+.subscription-info {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 14px;
+  color: var(--gray);
+}
+
+.loading {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: white;
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.ai-thinking {
+  color: var(--gray);
+  font-style: italic;
+}
+
+/* Toast notification */
+.toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 15px 20px;
+  background: var(--success);
+  color: white;
+  border-radius: 8px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  transform: translateX(100%);
+  opacity: 0;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  z-index: 1000;
+}
+
+.toast.show {
+  transform: translateX(0);
+  opacity: 1;
+}
+</style>
+<script src="https://www.paypal.com/sdk/js?client-id=AQ1YCNGyfbVlM2MeNYTqQdJvk-yvlxr7i2Hld84sPSlc0b5UrraiTU2BlnQa5hyjEz_YDro83LVChCmR&currency=USD"></script>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="header-content">
+      <div class="logo">
+        <i class="fas fa-book-open"></i>
+        <h1>Digital Library</h1>
+      </div>
+      <div class="subscription-status" id="subscriptionStatus">
+        <i class="fas fa-lock"></i> Free Access
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="grid">
+    <section class="section" id="library">
+      <h2><i class="fas fa-book"></i> Books & Articles</h2>
+      <div class="book-grid" id="bookList"></div>
+    </section>
+
+    <section class="section" id="aiAssistant">
+      <h2><i class="fas fa-robot"></i> AI Assistant</h2>
+      <div id="chat">
+        <div class="message ai-message">
+          Hello! I'm your library assistant. Ask me about our books or for reading recommendations.
+        </div>
+      </div>
+      <div class="input-group">
+        <input type="text" id="userInput" placeholder="Ask about books or recommendations..."/>
+        <button id="sendBtn">Send</button>
+      </div>
+    </section>
+  </div>
+
+  <div id="paypalContainer">
+    <h3 class="payment-header">Unlock Full Access</h3>
+    <p class="subscription-info">Subscribe for $10 to access all books and full AI assistant capabilities</p>
+    <div id="paypal-button-container"></div>
+  </div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// Paid status
+let paid = false;
+
+// Sample books data
+const books = [
+  {Title:"Introduction to AI",Author:"John Doe",Preview:"Learn the basics of AI and machine learning concepts from the ground up.",Price:"2.99",PDF_Link:"#",Thumbnail:"https://via.placeholder.com/50"},
+  {Title:"Modern Web Development",Author:"Jane Smith",Preview:"Master modern web technologies including React, Vue, and Node.js.",Price:"3.99",PDF_Link:"#",Thumbnail:"https://via.placeholder.com/50"},
+  {Title:"Digital Marketing 101",Author:"Alex Lee",Preview:"Fundamentals of digital marketing strategies and analytics.",Price:"1.99",PDF_Link:"#",Thumbnail:"https://via.placeholder.com/50"},
+  {Title:"Data Science Essentials",Author:"Emily Clark",Preview:"Intro to data science tools and concepts with Python and R.",Price:"4.49",PDF_Link:"#",Thumbnail:"https://via.placeholder.com/50"},
+  {Title:"Creative Writing Guide",Author:"Michael Brown",Preview:"Improve your writing skills with practical exercises.",Price:"2.49",PDF_Link:"#",Thumbnail:"https://via.placeholder.com/50"},
+  {Title:"Python Programming",Author:"Sara White",Preview:"Learn Python step by step with real-world projects.",Price:"3.49",PDF_Link:"#",Thumbnail:"https://via.placeholder.com/50"},
+  {Title:"Machine Learning Basics",Author:"David Green",Preview:"Introduction to ML concepts and algorithms.",Price:"4.99",PDF_Link:"#",Thumbnail:"https://via.placeholder.com/50"},
+  {Title:"Cybersecurity Fundamentals",Author:"Linda Black",Preview:"Basics of cybersecurity practices and principles.",Price:"2.99",PDF_Link:"#",Thumbnail:"https://via.placeholder.com/50"},
+  {Title:"Cloud Computing Guide",Author:"Tom Blue",Preview:"Learn cloud technologies and deployment strategies.",Price:"3.99",PDF_Link:"#",Thumbnail:"https://via.placeholder.com/50"},
+  {Title:"UX/UI Design Principles",Author:"Anna Gray",Preview:"Design better interfaces with proven methodologies.",Price:"2.49",PDF_Link:"#",Thumbnail:"https://via.placeholder.com/50"}
+];
+
+// Display books in a grid layout
+function displayBooks() {
+  const bookList = document.getElementById("bookList");
+  bookList.innerHTML = "";
+  
+  books.forEach((book, index) => {
+    const bookCard = document.createElement("div");
+    bookCard.className = "book-card";
+    
+    bookCard.innerHTML = `
+      <div class="book-thumbnail">
+        <i class="fas fa-book"></i>
+      </div>
+      <div class="book-details">
+        <div class="book-title">${book.Title}</div>
+        <div class="book-author">by ${book.Author}</div>
+        <div class="book-preview">${book.Preview}</div>
+        <div class="book-footer">
+          <div class="book-price">$${book.Price}</div>
+          <button class="buyBtn" onclick="buyBook(${index})">
+            ${paid ? 'Read' : 'Buy'}
+          </button>
+        </div>
+      </div>
+    `;
+    
+    bookList.appendChild(bookCard);
+  });
+}
+
+// Show toast notification
+function showToast(message, isSuccess = true) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.style.background = isSuccess ? 'var(--success)' : 'var(--secondary)';
+  toast.classList.add('show');
+  
+  setTimeout(() => {
+    toast.classList.remove('show');
+  }, 3000);
+}
+
+// Buy button logic
+function buyBook(index) {
+  if (paid) {
+    showToast(`Opening "${books[index].Title}" for reading!`);
+  } else {
+    showToast("Please subscribe to unlock full access to all books.", false);
+  }
+}
+
+// AI Assistant functionality
+const chatDiv = document.getElementById("chat");
+const input = document.getElementById("userInput");
+const sendBtn = document.getElementById("sendBtn");
+const subscriptionStatus = document.getElementById("subscriptionStatus");
+
+function addMessage(sender, text) {
+  const messageDiv = document.createElement("div");
+  messageDiv.className = `message ${sender}-message`;
+  messageDiv.textContent = text;
+  chatDiv.appendChild(messageDiv);
+  chatDiv.scrollTop = chatDiv.scrollHeight;
+}
+
+// Simulate AI responses
+function getAIResponse(userMessage) {
+  const lowerMsg = userMessage.toLowerCase();
+  
+  if (lowerMsg.includes("recommend") || lowerMsg.includes("suggestion")) {
+    return "Based on your interests, I'd recommend 'Introduction to AI' and 'Python Programming'. Both are excellent starting points for beginners.";
+  } else if (lowerMsg.includes("ai") || lowerMsg.includes("artificial intelligence")) {
+    return "'Introduction to AI' covers the fundamentals of artificial intelligence and its applications in today's world.";
+  } else if (lowerMsg.includes("web") || lowerMsg.includes("development")) {
+    return "'Modern Web Development' provides a comprehensive guide to contemporary web technologies and frameworks.";
+  } else if (lowerMsg.includes("data") || lowerMsg.includes("science")) {
+    return "Our 'Data Science Essentials' book is perfect for anyone starting with data analysis and visualization.";
+  } else if (lowerMsg.includes("price") || lowerMsg.includes("cost") || lowerMsg.includes("subscribe")) {
+    return "Individual books range from $1.99 to $4.99. Or you can subscribe for $10 to access all books and full AI assistant capabilities.";
+  } else {
+    return "I can help with book recommendations and information about our collection. What specifically would you like to know?";
+  }
+}
+
+sendBtn.addEventListener("click", () => {
+  const msg = input.value.trim();
+  if (!msg) return;
+  
+  addMessage("user", msg);
+  input.value = "";
+  
+  if (!paid) {
+    addMessage("ai", "Subscribe to unlock full AI assistant capabilities and access all books.");
+    return;
+  }
+  
+  // Show thinking indicator
+  const thinkingDiv = document.createElement("div");
+  thinkingDiv.className = "message ai-message ai-thinking";
+  thinkingDiv.innerHTML = "<span class='loading'></span> Thinking...";
+  chatDiv.appendChild(thinkingDiv);
+  chatDiv.scrollTop = chatDiv.scrollHeight;
+  
+  // Simulate AI response time
+  setTimeout(() => {
+    chatDiv.removeChild(thinkingDiv);
+    const response = getAIResponse(msg);
+    addMessage("ai", response);
+  }, 1000);
+});
+
+// Allow pressing Enter to send message
+input.addEventListener("keypress", (e) => {
+  if (e.key === "Enter") {
+    sendBtn.click();
+  }
+});
+
+// PayPal Button
+paypal.Buttons({
+  createOrder: (data, actions) => {
+    return actions.order.create({
+      purchase_units: [{
+        amount: {
+          value: '10.00'
+        }
+      }]
+    });
+  },
+  onApprove: (data, actions) => {
+    return actions.order.capture().then(details => {
+      paid = true;
+      subscriptionStatus.innerHTML = "<i class='fas fa-unlock'></i> Premium Access";
+      subscriptionStatus.classList.add("paid");
+      displayBooks();
+      showToast("Subscription successful! Full access unlocked.");
+      
+      // Add welcome message from AI
+      addMessage("ai", "Welcome premium member! I now have full capabilities to assist you. What would you like to know about our collection?");
+    });
+  }
+}).render('#paypal-button-container');
+
+// Initialize
+displayBooks();
+</script>
+
+</body>
+</html>
